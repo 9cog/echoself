@@ -1,9 +1,9 @@
-# Dependency Audit Report - 2026-11-30 02:03:41 UTC
+# Dependency Audit Report - 2026-12-01 02:04:12 UTC
 
 ## Dependency Analysis Summary
 ```json
 {
-  "timestamp": "2026-11-30T02:03:40.725Z",
+  "timestamp": "2026-12-01T02:04:11.078Z",
   "summary": {
     "totalDependencies": 29,
     "totalDevDependencies": 27,
@@ -269,17 +269,17 @@ Prototype Pollution via parse() in NodeJS flatted - https://github.com/advisorie
 fix available via `npm audit fix`
 node_modules/flatted
 
-glob  9.0.0 - 14.0.1
+glob  9.0.0 - 13.0.7
 Severity: moderate
 Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal - https://github.com/advisories/GHSA-3g3m-2fjr-6pw4
 Depends on vulnerable versions of minimatch
 fix available via `npm audit fix --force`
 Will install @remix-run/dev@1.15.0, which is a breaking change
 node_modules/glob
-  @npmcli/package-json  3.1.0 - 8.0.0
+  @npmcli/package-json  3.1.0 - 7.0.3
   Depends on vulnerable versions of glob
   node_modules/@npmcli/package-json
-  cacache  14.0.0 - 21.0.1
+  cacache  14.0.0 - 20.0.2
   Depends on vulnerable versions of glob
   Depends on vulnerable versions of tar
   node_modules/cacache
@@ -355,13 +355,13 @@ node_modules/minimatch
     Depends on vulnerable versions of @typescript-eslint/typescript-estree
     Depends on vulnerable versions of @typescript-eslint/utils
     node_modules/@typescript-eslint/type-utils
+    @typescript-eslint/utils  6.16.0 - 7.5.0
+    Depends on vulnerable versions of @typescript-eslint/typescript-estree
+    node_modules/@typescript-eslint/utils
       @typescript-eslint/eslint-plugin  6.16.0 - 7.5.0
       Depends on vulnerable versions of @typescript-eslint/type-utils
       Depends on vulnerable versions of @typescript-eslint/utils
       node_modules/@typescript-eslint/eslint-plugin
-    @typescript-eslint/utils  6.16.0 - 7.5.0
-    Depends on vulnerable versions of @typescript-eslint/typescript-estree
-    node_modules/@typescript-eslint/utils
 
 morgan  <=1.12.0
 Severity: moderate
