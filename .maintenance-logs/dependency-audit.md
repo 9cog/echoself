@@ -1,9 +1,9 @@
-# Dependency Audit Report - 2026-12-01 02:04:12 UTC
+# Dependency Audit Report - 2026-12-02 02:04:52 UTC
 
 ## Dependency Analysis Summary
 ```json
 {
-  "timestamp": "2026-12-01T02:04:11.078Z",
+  "timestamp": "2026-12-02T02:04:51.057Z",
   "summary": {
     "totalDependencies": 29,
     "totalDevDependencies": 27,
@@ -143,7 +143,7 @@ node_modules/@remix-run/router
       Depends on vulnerable versions of @remix-run/express
       Depends on vulnerable versions of @remix-run/node
       node_modules/@remix-run/serve
-  react-router  6.0.0 - 7.17.0
+  react-router  6.0.0 - 7.18.2
   Depends on vulnerable versions of @remix-run/router
   node_modules/react-router
     react-router-dom  6.0.0-alpha.0 - 7.17.0
@@ -205,6 +205,12 @@ Severity: high
 compression vulnerable to Denial of Service via memory leak on premature response close - https://github.com/advisories/GHSA-vc2v-76pw-4v95
 fix available via `npm audit fix`
 node_modules/compression
+
+cross-spawn  7.0.0 - 7.0.6
+Severity: critical
+cross-spawn: Command injection on Windows when spawning batch files - https://github.com/advisories/GHSA-ghv9-86vm-4v8m
+fix available via `npm audit fix`
+node_modules/cross-spawn
 
 dompurify  <=3.4.16
 Severity: moderate
@@ -335,12 +341,13 @@ node_modules/lodash-es
     node_modules/langium
 
 
-minimatch  7.0.0 - 11.0.0
+minimatch  7.0.0 - 11.0.7
 Severity: high
 minimatch has a ReDoS via repeated wildcards with non-matching literal in pattern - https://github.com/advisories/GHSA-3ppc-4f35-3m26
 minimatch has ReDoS: matchOne() combinatorial backtracking via multiple non-adjacent GLOBSTAR segments - https://github.com/advisories/GHSA-7r86-cg39-jmmj
 minimatch ReDoS: nested *() extglobs generate catastrophically backtracking regular expressions - https://github.com/advisories/GHSA-23c5-xmqv-rm74
 minimatch has potential denial of service via globparts amplification - https://github.com/advisories/GHSA-g3hv-75wg-m249
+minimatch: minimatch.escape() output matches more or less than the literal input - https://github.com/advisories/GHSA-c859-jr93-m5j4
 fix available via `npm audit fix --force`
 Will install @remix-run/dev@1.15.0, which is a breaking change
 node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch
@@ -355,13 +362,13 @@ node_modules/minimatch
     Depends on vulnerable versions of @typescript-eslint/typescript-estree
     Depends on vulnerable versions of @typescript-eslint/utils
     node_modules/@typescript-eslint/type-utils
-    @typescript-eslint/utils  6.16.0 - 7.5.0
-    Depends on vulnerable versions of @typescript-eslint/typescript-estree
-    node_modules/@typescript-eslint/utils
       @typescript-eslint/eslint-plugin  6.16.0 - 7.5.0
       Depends on vulnerable versions of @typescript-eslint/type-utils
       Depends on vulnerable versions of @typescript-eslint/utils
       node_modules/@typescript-eslint/eslint-plugin
+    @typescript-eslint/utils  6.16.0 - 7.5.0
+    Depends on vulnerable versions of @typescript-eslint/typescript-estree
+    node_modules/@typescript-eslint/utils
 
 morgan  <=1.12.0
 Severity: moderate
@@ -508,11 +515,13 @@ fix available via `npm audit fix`
 node_modules/valibot
 
 
-ws  7.0.0 - 7.5.10 || 8.0.0 - 8.20.1
+ws  7.0.0 - 7.5.13 || 8.0.0 - 8.22.2
 Severity: high
 ws: Uninitialized memory disclosure - https://github.com/advisories/GHSA-58qx-3vcg-4xpx
 ws: Memory exhaustion DoS from tiny fragments and data chunks - https://github.com/advisories/GHSA-96hv-2xvq-fx4p
 ws: Memory exhaustion DoS from tiny fragments and data chunks - https://github.com/advisories/GHSA-96hv-2xvq-fx4p
+ws: Memory exhaustion DoS via unbounded automatic pong responses - https://github.com/advisories/GHSA-37g9-w4hg-h9qr
+ws: Memory exhaustion DoS via unbounded automatic pong responses - https://github.com/advisories/GHSA-37g9-w4hg-h9qr
 fix available via `npm audit fix`
 node_modules/@remix-run/dev/node_modules/ws
 node_modules/ws
@@ -523,7 +532,7 @@ yaml is vulnerable to Stack Overflow via deeply nested YAML collections - https:
 fix available via `npm audit fix`
 node_modules/yaml
 
-60 vulnerabilities (4 low, 17 moderate, 37 high, 2 critical)
+61 vulnerabilities (4 low, 16 moderate, 38 high, 3 critical)
 
 To address issues that do not require attention, run:
   npm audit fix
