@@ -1,9 +1,9 @@
-# Dependency Audit Report - 2026-12-02 02:04:52 UTC
+# Dependency Audit Report - 2026-12-03 02:06:44 UTC
 
 ## Dependency Analysis Summary
 ```json
 {
-  "timestamp": "2026-12-02T02:04:51.057Z",
+  "timestamp": "2026-12-03T02:06:42.843Z",
   "summary": {
     "totalDependencies": 29,
     "totalDevDependencies": 27,
@@ -362,13 +362,13 @@ node_modules/minimatch
     Depends on vulnerable versions of @typescript-eslint/typescript-estree
     Depends on vulnerable versions of @typescript-eslint/utils
     node_modules/@typescript-eslint/type-utils
+    @typescript-eslint/utils  6.16.0 - 7.5.0
+    Depends on vulnerable versions of @typescript-eslint/typescript-estree
+    node_modules/@typescript-eslint/utils
       @typescript-eslint/eslint-plugin  6.16.0 - 7.5.0
       Depends on vulnerable versions of @typescript-eslint/type-utils
       Depends on vulnerable versions of @typescript-eslint/utils
       node_modules/@typescript-eslint/eslint-plugin
-    @typescript-eslint/utils  6.16.0 - 7.5.0
-    Depends on vulnerable versions of @typescript-eslint/typescript-estree
-    node_modules/@typescript-eslint/utils
 
 morgan  <=1.12.0
 Severity: moderate
@@ -441,7 +441,7 @@ source-map-js allows event-loop denial of service through indexed source-map sec
 fix available via `npm audit fix`
 node_modules/source-map-js
 
-tar  <=7.5.20
+tar  <=8.0.1
 Severity: critical
 node-tar Vulnerable to Arbitrary File Creation/Overwrite via Hardlink Path Traversal - https://github.com/advisories/GHSA-34x7-hfp2-rc4v
 node-tar is Vulnerable to Arbitrary File Overwrite and Symlink Poisoning via Insufficient Path Sanitization - https://github.com/advisories/GHSA-8qq5-rm4j-mr97
@@ -455,6 +455,22 @@ node-tar: Decompression/parse DoS via unlimited input - https://github.com/advis
 node-tar: Negative tar entry size causes infinite loop in archive replace - https://github.com/advisories/GHSA-8x88-c5mf-7j5w
 node-tar: Uncaught Exception DoS via NUL byte in PAX path/linkpath records - https://github.com/advisories/GHSA-gvwx-54wh-qm9j
 node-tar: Uncontrolled recursion in mapHas/filesFilter allows uncatchable stack-overflow DoS via crafted long-path tar with member selection - https://github.com/advisories/GHSA-r292-9mhp-454m
+node-tar: Symlink containment bypass via nested symlink + '..' (lexical linkpath check) - https://github.com/advisories/GHSA-mhqm-9wj8-w7r4
+node-tar: Symlink linkpath containment bypass via entry paths ending in '/.' - https://github.com/advisories/GHSA-jmj2-9c5q-vw73
+node-tar: SymbolicLink extraction escapes the extraction directory on non-Windows hosts via a backslash separator differential - https://github.com/advisories/GHSA-hqgx-p3r3-2cfg
+node-tar: Symlink linkpath escape check is lexical: '..' after an in-archive symlink creates symlinks outside the extraction directory - https://github.com/advisories/GHSA-gvrf-jx37-rjv5
+node-tar: Symlink target escapes the extraction directory through an in-archive symlink chain - https://github.com/advisories/GHSA-4pf9-5fpx-xmr6
+node-tar: Symlink containment bypass via chained symlinks lets tar.x() create links that resolve outside the extraction directory (regression since 7.5.5) - https://github.com/advisories/GHSA-3wwj-8j6r-q339
+node-tar: Incomplete NUL-byte truncation in ustar, GNU, and PAX names causes name differentials and async crashes - https://github.com/advisories/GHSA-wpwg-r92p-fjjh
+node-tar parses PAX extended headers by newline-splitting instead of length-delimiting, causing record dropping and forged-field injection - https://github.com/advisories/GHSA-rgjp-p5j7-w36x
+node-tar: Archive framing differential from PAX size still being applied to GNU/PAX meta entries via ReadEntry and related size/precedence inconsistencies - https://github.com/advisories/GHSA-qv2w-fc3h-pm27
+node-tar: ReadEntry pending PAX size reapplication permits metadata-body file smuggling  - https://github.com/advisories/GHSA-p96f-8xj2-g85p
+node-tar: Newline injection in PAX extended-header records enables entry-attribute forgery (path overwrite → npm postinstall RCE on Windows) - https://github.com/advisories/GHSA-mpg7-vg3p-wc3m
+node-tar: Global PAX extended header injects attacker-controlled linkpath into tar.Parser entries, bypassing strict-mode validation - https://github.com/advisories/GHSA-ffhw-4r4q-5cwv
+node-tar: A small archive exhausts memory or CPU through path-reservation bookkeeping - https://github.com/advisories/GHSA-7c32-79xj-j3jp
+node-tar: Non-finite PAX size (Infinity) bypasses validation, causing extraction entry loss and an uncaught exception when re-packing - https://github.com/advisories/GHSA-ph3c-p786-j4rp
+node-tar PathReservations.getDirs() quadratic memory amplification via unbounded symlink linkpath depth — uncatchable OOM process kill - https://github.com/advisories/GHSA-xm6h-2993-3ch9
+node-tar: Decompression within the ratio limit is buffered in memory without backpressure, and zero-size entries queue without bound - https://github.com/advisories/GHSA-9hmx-4f52-v64x
 fix available via `npm audit fix`
 node_modules/@tailwindcss/oxide/node_modules/tar
 node_modules/@tailwindcss/postcss/node_modules/tar
