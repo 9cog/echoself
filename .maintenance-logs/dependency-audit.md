@@ -1,9 +1,9 @@
-# Dependency Audit Report - 2026-12-03 02:06:44 UTC
+# Dependency Audit Report - 2026-12-04 02:04:09 UTC
 
 ## Dependency Analysis Summary
 ```json
 {
-  "timestamp": "2026-12-03T02:06:42.843Z",
+  "timestamp": "2026-12-04T02:04:07.202Z",
   "summary": {
     "totalDependencies": 29,
     "totalDevDependencies": 27,
@@ -209,11 +209,12 @@ node_modules/compression
 cross-spawn  7.0.0 - 7.0.6
 Severity: critical
 cross-spawn: Command injection on Windows when spawning batch files - https://github.com/advisories/GHSA-ghv9-86vm-4v8m
+cross-spawn: Argument injection on Windows via backslashes before a double quote - https://github.com/advisories/GHSA-m6qr-m48x-3xhh
 fix available via `npm audit fix`
 node_modules/cross-spawn
 
-dompurify  <=3.4.16
-Severity: moderate
+dompurify  <=3.4.18
+Severity: high
 DOMPurify contains a Cross-site Scripting vulnerability - https://github.com/advisories/GHSA-v8jm-5vwx-cfxm
 DOMPurify contains a Cross-site Scripting vulnerability - https://github.com/advisories/GHSA-v2wj-7wpq-c8vv
 DOMPurify: FORBID_TAGS bypassed by function-based ADD_TAGS predicate (asymmetry with FORBID_ATTR fix) - https://github.com/advisories/GHSA-h7mw-gpvr-xq4m
@@ -236,6 +237,8 @@ DOMPurify: `CUSTOM_ELEMENT_HANDLING` bypasses `afterSanitizeElements` for allowe
 DOMPurify: IN_PLACE returns a force-removed rawtext root whose text carries attacker markup — pure HTML reparse executes - https://github.com/advisories/GHSA-6688-9rhm-gjv2
 DOMPurify: SMIL attributeName=href guard is skipped when PARSER_MEDIA_TYPE is application/xhtml+xml - https://github.com/advisories/GHSA-c6gr-qvv4-5v3f
 DOMPurify IN_PLACE: hook that removes a parent or sibling leaves the detached subtree's event handlers armed (incomplete fix for GHSA-p98j-92pf-mc4p) - https://github.com/advisories/GHSA-mrv2-3pqr-j5jr
+DOMPurify: SAFE_FOR_TEMPLATES bypass: template expressions reassemble when sanitized output is reparsed (nested <form> and orphaned end tags) - https://github.com/advisories/GHSA-qm7q-q8h9-jg8q
+DOMPurify SAFE_FOR_TEMPLATES bypass: nested <form> makes a template expression reassemble when sanitized output is reparsed - https://github.com/advisories/GHSA-hrxw-jjj6-2g2j
 fix available via `npm audit fix`
 node_modules/dompurify
 
@@ -548,7 +551,7 @@ yaml is vulnerable to Stack Overflow via deeply nested YAML collections - https:
 fix available via `npm audit fix`
 node_modules/yaml
 
-61 vulnerabilities (4 low, 16 moderate, 38 high, 3 critical)
+61 vulnerabilities (4 low, 15 moderate, 39 high, 3 critical)
 
 To address issues that do not require attention, run:
   npm audit fix
