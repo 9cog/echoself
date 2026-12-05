@@ -1,9 +1,9 @@
-# Dependency Audit Report - 2026-12-04 02:04:09 UTC
+# Dependency Audit Report - 2026-12-05 02:02:46 UTC
 
 ## Dependency Analysis Summary
 ```json
 {
-  "timestamp": "2026-12-04T02:04:07.202Z",
+  "timestamp": "2026-12-05T02:02:44.868Z",
   "summary": {
     "totalDependencies": 29,
     "totalDevDependencies": 27,
@@ -206,10 +206,11 @@ compression vulnerable to Denial of Service via memory leak on premature respons
 fix available via `npm audit fix`
 node_modules/compression
 
-cross-spawn  7.0.0 - 7.0.6
+cross-spawn  7.0.0 - 7.1.0
 Severity: critical
 cross-spawn: Command injection on Windows when spawning batch files - https://github.com/advisories/GHSA-ghv9-86vm-4v8m
 cross-spawn: Argument injection on Windows via backslashes before a double quote - https://github.com/advisories/GHSA-m6qr-m48x-3xhh
+cross-spawn: Command injection on Windows when the command is not a plain program name or path - https://github.com/advisories/GHSA-w3gc-668g-rf8f
 fix available via `npm audit fix`
 node_modules/cross-spawn
 
@@ -278,13 +279,15 @@ Prototype Pollution via parse() in NodeJS flatted - https://github.com/advisorie
 fix available via `npm audit fix`
 node_modules/flatted
 
-glob  9.0.0 - 13.0.7
+glob  <=14.0.5
 Severity: moderate
 Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal - https://github.com/advisories/GHSA-3g3m-2fjr-6pw4
+Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces - https://github.com/advisories/GHSA-c6wh-w8c3-cv3g
 Depends on vulnerable versions of minimatch
 fix available via `npm audit fix --force`
 Will install @remix-run/dev@1.15.0, which is a breaking change
 node_modules/glob
+node_modules/rimraf/node_modules/glob
   @npmcli/package-json  3.1.0 - 7.0.3
   Depends on vulnerable versions of glob
   node_modules/@npmcli/package-json
@@ -292,6 +295,36 @@ node_modules/glob
   Depends on vulnerable versions of glob
   Depends on vulnerable versions of tar
   node_modules/cacache
+  rimraf  2.3.0 - 3.0.2 || 4.2.0 - 6.1.3
+  Depends on vulnerable versions of glob
+  node_modules/rimraf
+    flat-cache  1.3.4 - 4.0.0
+    Depends on vulnerable versions of rimraf
+    node_modules/flat-cache
+      file-entry-cache  4.0.0 - 7.0.2
+      Depends on vulnerable versions of flat-cache
+      node_modules/file-entry-cache
+        eslint  5.14.0 - 9.0.0-rc.0
+        Depends on vulnerable versions of file-entry-cache
+        node_modules/eslint
+          @typescript-eslint/eslint-plugin  4.33.1-alpha.0 - 8.0.0-alpha.62
+          Depends on vulnerable versions of @typescript-eslint/type-utils
+          Depends on vulnerable versions of @typescript-eslint/utils
+          Depends on vulnerable versions of eslint
+          node_modules/@typescript-eslint/eslint-plugin
+          @typescript-eslint/parser  4.33.1-alpha.0 - 8.0.0-alpha.62
+          Depends on vulnerable versions of @typescript-eslint/typescript-estree
+          Depends on vulnerable versions of eslint
+          node_modules/@typescript-eslint/parser
+          @typescript-eslint/type-utils  5.62.1-alpha.0 - 8.0.0-alpha.62
+          Depends on vulnerable versions of @typescript-eslint/typescript-estree
+          Depends on vulnerable versions of @typescript-eslint/utils
+          Depends on vulnerable versions of eslint
+          node_modules/@typescript-eslint/type-utils
+          @typescript-eslint/utils  <=8.0.0-alpha.62
+          Depends on vulnerable versions of @typescript-eslint/typescript-estree
+          Depends on vulnerable versions of eslint
+          node_modules/@typescript-eslint/utils
 
 js-yaml  4.0.0 - 4.3.1
 Severity: high
@@ -358,20 +391,6 @@ node_modules/minimatch
   @typescript-eslint/typescript-estree  6.16.0 - 7.5.0
   Depends on vulnerable versions of minimatch
   node_modules/@typescript-eslint/typescript-estree
-    @typescript-eslint/parser  6.16.0 - 7.5.0
-    Depends on vulnerable versions of @typescript-eslint/typescript-estree
-    node_modules/@typescript-eslint/parser
-    @typescript-eslint/type-utils  6.16.0 - 7.5.0
-    Depends on vulnerable versions of @typescript-eslint/typescript-estree
-    Depends on vulnerable versions of @typescript-eslint/utils
-    node_modules/@typescript-eslint/type-utils
-    @typescript-eslint/utils  6.16.0 - 7.5.0
-    Depends on vulnerable versions of @typescript-eslint/typescript-estree
-    node_modules/@typescript-eslint/utils
-      @typescript-eslint/eslint-plugin  6.16.0 - 7.5.0
-      Depends on vulnerable versions of @typescript-eslint/type-utils
-      Depends on vulnerable versions of @typescript-eslint/utils
-      node_modules/@typescript-eslint/eslint-plugin
 
 morgan  <=1.12.0
 Severity: moderate
@@ -474,6 +493,7 @@ node-tar: A small archive exhausts memory or CPU through path-reservation bookke
 node-tar: Non-finite PAX size (Infinity) bypasses validation, causing extraction entry loss and an uncaught exception when re-packing - https://github.com/advisories/GHSA-ph3c-p786-j4rp
 node-tar PathReservations.getDirs() quadratic memory amplification via unbounded symlink linkpath depth — uncatchable OOM process kill - https://github.com/advisories/GHSA-xm6h-2993-3ch9
 node-tar: Decompression within the ratio limit is buffered in memory without backpressure, and zero-size entries queue without bound - https://github.com/advisories/GHSA-9hmx-4f52-v64x
+node-tar: Denial of service via unbounded memory allocation bypassing maxDecompressionRatio - https://github.com/advisories/GHSA-9239-v992-p74f
 fix available via `npm audit fix`
 node_modules/@tailwindcss/oxide/node_modules/tar
 node_modules/@tailwindcss/postcss/node_modules/tar
@@ -551,7 +571,7 @@ yaml is vulnerable to Stack Overflow via deeply nested YAML collections - https:
 fix available via `npm audit fix`
 node_modules/yaml
 
-61 vulnerabilities (4 low, 15 moderate, 39 high, 3 critical)
+65 vulnerabilities (4 low, 19 moderate, 39 high, 3 critical)
 
 To address issues that do not require attention, run:
   npm audit fix
