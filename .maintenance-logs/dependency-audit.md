@@ -1,9 +1,9 @@
-# Dependency Audit Report - 2026-12-07 02:03:51 UTC
+# Dependency Audit Report - 2026-12-08 02:04:10 UTC
 
 ## Dependency Analysis Summary
 ```json
 {
-  "timestamp": "2026-12-07T02:03:50.245Z",
+  "timestamp": "2026-12-08T02:04:09.038Z",
   "summary": {
     "totalDependencies": 29,
     "totalDevDependencies": 27,
@@ -494,6 +494,8 @@ node-tar: Non-finite PAX size (Infinity) bypasses validation, causing extraction
 node-tar PathReservations.getDirs() quadratic memory amplification via unbounded symlink linkpath depth — uncatchable OOM process kill - https://github.com/advisories/GHSA-xm6h-2993-3ch9
 node-tar: Decompression within the ratio limit is buffered in memory without backpressure, and zero-size entries queue without bound - https://github.com/advisories/GHSA-9hmx-4f52-v64x
 node-tar: Denial of service via unbounded memory allocation bypassing maxDecompressionRatio - https://github.com/advisories/GHSA-9239-v992-p74f
+node-tar async extract: deep symlink linkpath reaches quadratic getDirs, causing uncatchable heap-exhaustion DoS - https://github.com/advisories/GHSA-5qxq-cgm8-6j7r
+node-tar: Uncapped linkpath drives quadratic getDirs in async path reservation causing uncatchable OOM DoS - https://github.com/advisories/GHSA-343g-5v7x-x325
 fix available via `npm audit fix`
 node_modules/@tailwindcss/oxide/node_modules/tar
 node_modules/@tailwindcss/postcss/node_modules/tar
