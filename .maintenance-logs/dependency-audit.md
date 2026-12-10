@@ -1,9 +1,9 @@
-# Dependency Audit Report - 2026-12-09 02:04:16 UTC
+# Dependency Audit Report - 2026-12-10 02:04:28 UTC
 
 ## Dependency Analysis Summary
 ```json
 {
-  "timestamp": "2026-12-09T02:04:14.721Z",
+  "timestamp": "2026-12-10T02:04:27.112Z",
   "summary": {
     "totalDependencies": 29,
     "totalDevDependencies": 27,
@@ -214,6 +214,24 @@ cross-spawn: Command injection on Windows when the command is not a plain progra
 fix available via `npm audit fix`
 node_modules/cross-spawn
 
+css-what  2.0.0 - 8.0.0
+Severity: moderate
+css-what accepts and re-emits raw CSS structural delimiters in selectors (scope-escape / CSS injection in consumers) - https://github.com/advisories/GHSA-4x64-245j-54h4
+css-what: Deeply nested selectors overflow the parser call stack - https://github.com/advisories/GHSA-2xp8-p559-r942
+css-what: Serializing deeply nested selector ASTs exhausts the call stack - https://github.com/advisories/GHSA-9j36-46c5-8qff
+fix available via `npm audit fix --force`
+Will install @remix-run/dev@1.15.0, which is a breaking change
+node_modules/css-what
+  @vanilla-extract/css  <=0.0.0-vite-plugin-new-20240116010153 || >=1.0.1
+  Depends on vulnerable versions of css-what
+  node_modules/@vanilla-extract/css
+    @vanilla-extract/integration  *
+    Depends on vulnerable versions of @vanilla-extract/css
+    Depends on vulnerable versions of esbuild
+    Depends on vulnerable versions of vite
+    Depends on vulnerable versions of vite-node
+    node_modules/@vanilla-extract/integration
+
 dompurify  <=3.4.18
 Severity: high
 DOMPurify contains a Cross-site Scripting vulnerability - https://github.com/advisories/GHSA-v8jm-5vwx-cfxm
@@ -250,11 +268,6 @@ fix available via `npm audit fix --force`
 Will install @remix-run/dev@1.15.0, which is a breaking change
 node_modules/esbuild
 node_modules/vite/node_modules/esbuild
-  @vanilla-extract/integration  *
-  Depends on vulnerable versions of esbuild
-  Depends on vulnerable versions of vite
-  Depends on vulnerable versions of vite-node
-  node_modules/@vanilla-extract/integration
   vite  <=6.4.3
   Depends on vulnerable versions of esbuild
   node_modules/vite
@@ -573,7 +586,7 @@ yaml is vulnerable to Stack Overflow via deeply nested YAML collections - https:
 fix available via `npm audit fix`
 node_modules/yaml
 
-65 vulnerabilities (4 low, 19 moderate, 39 high, 3 critical)
+67 vulnerabilities (4 low, 21 moderate, 39 high, 3 critical)
 
 To address issues that do not require attention, run:
   npm audit fix
