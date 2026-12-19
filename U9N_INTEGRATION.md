@@ -9,13 +9,13 @@ This document describes how echoself (9cog/echoself) cognitive services are inte
 
 ## Service Mapping
 
-| echoself Service            | u9n Component               | Location                                          |
-| --------------------------- | --------------------------- | ------------------------------------------------- |
-| `DeepTreeEchoService`       | `UEchoSelfIntegration`      | `Source/EchoSelf/EchoSelfIntegration.h/.cpp`      |
-| `ToroidalCognitiveService`  | `UToroidalCognitiveAdapter` | `Source/EchoSelf/ToroidalCognitiveAdapter.h/.cpp` |
-| `EchoSpaceService`          | `UEchoSpaceMemoryBridge`    | `Source/EchoSelf/EchoSpaceMemoryBridge.h/.cpp`    |
-| `HypergraphBridge` (Python) | `UHypergraphBridgeAdapter`  | `Source/EchoSelf/HypergraphBridgeAdapter.h/.cpp`  |
-| NanEcho pipeline            | `FNanEchoTrainingConfig`    | `Training/NanEchoConfig.h`                        |
+| echoself Service            | u9n Component               | Location                                                     |
+| --------------------------- | --------------------------- | ------------------------------------------------------------ |
+| `DeepTreeEchoService`       | `UEchoSelfIntegration`      | `DeepTreeEcho/Self/EchoSelf/EchoSelfIntegration.h/.cpp`      |
+| `ToroidalCognitiveService`  | `UToroidalCognitiveAdapter` | `DeepTreeEcho/Self/EchoSelf/ToroidalCognitiveAdapter.h/.cpp` |
+| `EchoSpaceService`          | `UEchoSpaceMemoryBridge`    | `DeepTreeEcho/Self/EchoSelf/EchoSpaceMemoryBridge.h/.cpp`    |
+| `HypergraphBridge` (Python) | `UHypergraphBridgeAdapter`  | `DeepTreeEcho/Self/EchoSelf/HypergraphBridgeAdapter.h/.cpp`  |
+| NanEcho pipeline            | `FNanEchoTrainingConfig`    | `Source/ReservoirEcho/NanEchoConfig.h`                       |
 
 ## Detailed Mapping
 
@@ -74,11 +74,9 @@ The NanEcho training pipeline continues to run as an external Python process. Th
 
 ## Build Integration
 
-The EchoSelf module is defined in `Source/EchoSelf/EchoSelf.Build.cs` with dependencies on:
+EchoSelf is not a separate module. Its sources live in `DeepTreeEcho/Self/EchoSelf/` and compile into the `DeepTreeEcho` module through thin wrappers in `Source/DeepTreeEcho/` (for example `Source/DeepTreeEcho/EchoSelfIntegration.cpp`). `Source/EchoSelf/` holds only a deprecated `EchoSelf.Build.cs` and forwarding headers. It is not registered in `UnrealEngineCog.uproject`.
 
-- `Core`, `CoreUObject`, `Engine` (UE5 fundamentals)
-- `DeepTreeEcho` (u9n native cognitive module)
-- `AngelClaw`, `ReservoirEcho` (companion integration modules)
+`FNanEchoTrainingConfig` lives in the `ReservoirEcho` module (`Source/ReservoirEcho/NanEchoConfig.h`).
 
 ## Architecture Diagram
 
